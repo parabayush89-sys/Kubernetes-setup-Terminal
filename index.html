@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A browser-based Kubernetes kubeadm cluster learning simulator.">
+  <title>Kubeadm Lab Simulator</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Kubeadm Lab Simulator home">
+        <span class="brand-mark">K</span>
+        <span><strong>Kubeadm Lab</strong><small>Cluster Simulator</small></span>
+      </a>
+      <div class="topbar-meta">
+        <span class="version-pill">Kubernetes v1.30.14</span>
+        <span class="lab-status"><i></i> Local practice environment</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="overview">
+        <div>
+          <p class="eyebrow">HANDS-ON LEARNING ENVIRONMENT</p>
+          <h1>Build a 3-node Kubernetes cluster</h1>
+          <p class="subtitle">Practice the kubeadm workflow without repeatedly creating or destroying virtual machines.</p>
+        </div>
+        <div class="node-summary" aria-label="Cluster node summary">
+          <div class="summary-item"><span class="summary-dot master"></span><span>Control plane</span><strong>1</strong></div>
+          <div class="summary-item"><span class="summary-dot worker"></span><span>Workers</span><strong>2</strong></div>
+          <div class="summary-item"><span class="summary-dot pending"></span><span>Ready nodes</span><strong id="ready-count">0/3</strong></div>
+        </div>
+      </section>
+
+      <section class="cluster-cards" aria-label="Simulated machines">
+        <article class="node-card">
+          <div class="node-icon">CP</div>
+          <div class="node-info"><h2>k8s-master</h2><p>192.168.125.133</p><span class="role-label">CONTROL PLANE</span></div>
+          <span class="state-badge pending" id="master-state">Not configured</span>
+        </article>
+        <article class="node-card">
+          <div class="node-icon worker-icon">W1</div>
+          <div class="node-info"><h2>k8s-worker1</h2><p>192.168.125.134</p><span class="role-label">WORKER NODE</span></div>
+          <span class="state-badge pending" id="worker1-state">Not configured</span>
+        </article>
+        <article class="node-card">
+          <div class="node-icon worker-icon">W2</div>
+          <div class="node-info"><h2>k8s-worker2</h2><p>192.168.125.135</p><span class="role-label">WORKER NODE</span></div>
+          <span class="state-badge pending" id="worker2-state">Not configured</span>
+        </article>
+      </section>
+
+      <nav class="workspace-tabs" aria-label="Workspace sections" role="tablist">
+        <button class="tab-button active" id="builder-tab" role="tab" aria-selected="true" aria-controls="builder-panel" data-tab="builder">
+          <span class="tab-symbol">▤</span> Builder <span class="tab-caption">Instructions &amp; commands</span>
+        </button>
+        <button class="tab-button" id="terminal-tab" role="tab" aria-selected="false" aria-controls="terminal-panel" data-tab="terminal">
+          <span class="tab-symbol">›_</span> Terminal <span class="tab-caption">Practice environment</span>
+        </button>
+      </nav>
+
+      <section class="tab-panel active" id="builder-panel" role="tabpanel" aria-labelledby="builder-tab">
+        <div class="panel-heading">
+          <div><p class="eyebrow">LEARNING PATH</p><h2>Cluster setup guide</h2><p class="muted">Follow each module in order. Commands will become executable as the simulator engine is added.</p></div>
+          <div class="progress-box"><span>Learning path</span><strong>0% complete</strong><div class="progress-track"><i style="width:0%"></i></div></div>
+        </div>
+        <div class="builder-layout">
+          <aside class="module-list">
+            <div class="module-list-title">MODULES <span>16</span></div>
+            <button class="module-item selected"><span class="module-number">01</span><span><strong>Prepare the lab</strong><small>3 machines &amp; prerequisites</small></span><span class="module-chevron">›</span></button>
+            <button class="module-item"><span class="module-number">02</span><span><strong>Configure hostnames</strong><small>Hostname &amp; hosts file</small></span><span class="module-chevron">›</span></button>
+            <button class="module-item"><span class="module-number">03</span><span><strong>Configure networking</strong><small>IP addresses &amp; connectivity</small></span><span class="module-chevron">›</span></button>
+            <button class="module-item"><span class="module-number">04</span><span><strong>Disable swap</strong><small>Runtime prerequisite</small></span><span class="module-chevron">›</span></button>
+            <button class="module-item"><span class="module-number">05</span><span><strong>Kernel modules</strong><small>Overlay &amp; bridge networking</small></span><span class="module-chevron">›</span></button>
+            <button class="module-item"><span class="module-number">06</span><span><strong>Configure sysctl</strong><small>Network forwarding</small></span><span class="module-chevron">›</span></button>
+            <button class="module-item"><span class="module-number">07</span><span><strong>Install containerd</strong><small>Container runtime</small></span><span class="module-chevron">›</span></button>
+            <button class="module-item"><span class="module-number">08</span><span><strong>Install Kubernetes tools</strong><small>kubeadm, kubelet, kubectl</small></span><span class="module-chevron">›</span></button>
+            <button class="module-item"><span class="module-number">09</span><span><strong>Initialize control plane</strong><small>kubeadm init</small></span><span class="module-chevron">›</span></button>
+            <button class="module-item"><span class="module-number">10</span><span><strong>Configure kubectl</strong><small>Admin kubeconfig</small></span><span class="module-chevron">›</span></button>
+            <button class="module-item"><span class="module-number">11</span><span><strong>Install Calico</strong><small>Pod networking</small></span><span class="module-chevron">›</span></button>
+            <button class="module-item"><span class="module-number">12</span><span><strong>Generate join command</strong><small>Worker bootstrap token</small></span><span class="module-chevron">›</span></button>
+            <button class="module-item"><span class="module-number">13</span><span><strong>Join worker 1</strong><small>Register first worker</small></span><span class="module-chevron">›</span></button>
+            <button class="module-item"><span class="module-number">14</span><span><strong>Join worker 2</strong><small>Register second worker</small></span><span class="module-chevron">›</span></button>
+            <button class="module-item"><span class="module-number">15</span><span><strong>Verify cluster</strong><small>Nodes &amp; system pods</small></span><span class="module-chevron">›</span></button>
+            <button class="module-item"><span class="module-number">16</span><span><strong>Deploy an application</strong><small>Test nginx workload</small></span><span class="module-chevron">›</span></button>
+          </aside>
+
+          <article class="lesson-card">
+            <div class="lesson-topline"><span class="lesson-tag">MODULE 01</span><span class="muted">Estimated time: 5 min</span></div>
+            <h2>Prepare the lab environment</h2>
+            <p class="lesson-intro">We will simulate three CentOS/RHEL-style Linux machines. Each machine has its own hostname, IP address, filesystem, services and package state.</p>
+            <div class="callout info"><strong>Lab topology</strong><p>Control plane: <code>192.168.125.133</code> · Worker 1: <code>192.168.125.134</code> · Worker 2: <code>192.168.125.135</code></p></div>
+            <h3>Objective</h3>
+            <p>Understand the three machines and select the machine you want to work on in the Terminal tab.</p>
+            <h3>Machine details</h3>
+            <div class="machine-table">
+              <div class="machine-row machine-head"><span>Hostname</span><span>IP address</span><span>Role</span></div>
+              <div class="machine-row"><span>k8s-master</span><code>192.168.125.133</code><span>Control plane</span></div>
+              <div class="machine-row"><span>k8s-worker1</span><code>192.168.125.134</code><span>Worker</span></div>
+              <div class="machine-row"><span>k8s-worker2</span><code>192.168.125.135</code><span>Worker</span></div>
+            </div>
+            <h3>First task</h3>
+            <p>Open Terminal and inspect the current machine:</p>
+            <div class="command-block"><code>hostnamectl</code><button class="copy-button" data-copy="hostnamectl" aria-label="Copy hostnamectl">Copy</button></div>
+            <div class="command-block"><code>ip addr</code><button class="copy-button" data-copy="ip addr" aria-label="Copy ip addr">Copy</button></div>
+            <div class="lesson-actions"><span class="muted">Next: configure hostnames on all three machines.</span><button class="primary-button" id="open-terminal">Open Terminal <span>→</span></button></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="terminal-panel" role="tabpanel" aria-labelledby="terminal-tab" hidden>
+        <div class="terminal-toolbar">
+          <div><p class="eyebrow">INTERACTIVE SHELL</p><h2>Practice terminal</h2></div>
+          <label class="machine-select-label" for="machine-select">MACHINE
+            <select id="machine-select">
+              <option value="master">k8s-master</option>
+              <option value="worker1">k8s-worker1</option>
+              <option value="worker2">k8s-worker2</option>
+            </select>
+          </label>
+        </div>
+        <div class="terminal-window">
+          <div class="terminal-titlebar"><div class="window-dots"><i></i><i></i><i></i></div><span id="terminal-host-title">root@k8s-master: ~</span><button id="clear-terminal" class="terminal-clear">Clear</button></div>
+          <div class="terminal-output" id="terminal-output" aria-live="polite">
+            <p class="terminal-muted">Kubeadm Lab Simulator [Phase 1 UI preview]</p>
+            <p class="terminal-muted">Target OS: Linux · Kubernetes: v1.30.14</p>
+            <p class="terminal-muted">The command engine is not connected yet. Phase 2 will add persistent machine state and command validation.</p>
+            <p><span class="terminal-prompt">root@k8s-master:~#</span> <span class="terminal-command">hostnamectl</span></p>
+            <p class="terminal-muted">Terminal preview only — command execution is coming in a later phase.</p>
+          </div>
+          <form class="terminal-input-row" id="terminal-form">
+            <label class="terminal-prompt" id="terminal-prompt" for="command-input">root@k8s-master:~#</label>
+            <input id="command-input" type="text" autocomplete="off" spellcheck="false" placeholder="Terminal engine coming in Phase 2..." disabled>
+            <button type="submit" disabled aria-label="Run command">Run</button>
+          </form>
+        </div>
+        <div class="terminal-footer"><span><i class="footer-dot"></i> Simulator UI ready</span><span>Commands are not executed by your computer.</span></div>
+      </section>
+    </main>
+    <footer class="app-footer"><span>Kubeadm Lab Simulator</span><span>Built for learning · No real VMs or downloads</span></footer>
+  </div>
+  <script src="js/lessons.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
